@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あなたの趣味は？ベンチプレスです！ゲーム</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/earlyaccess/logotypjpgothic.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>あなたの趣味は？<br>ベンチマンです！ゲーム</h1>
+            <p class="subtitle">対象年齢8歳以上 | プレイ時間約20分 | 3〜15人用</p>
+        </header>
+
+        <!-- フェーズ①：準備・導入 -->
+        <div id="setup-screen" class="screen active">
+            <div class="screen-content">
+                <h2>フェーズ①：準備</h2>
+                <p class="rule-description">プレイ人数: 3〜15人<br>
+                対象年齢: 8歳以上<br>
+                プレイ時間: 約20分</p>
+                
+                <div class="center-actions" style="text-align:center; margin-bottom: 15px;">
+                    <button id="show-rules-btn" class="btn btn-outline">ルール説明</button>
+                </div>
+
+                <div class="input-section">
+                    <label for="player-count">プレイ人数を選択してください：</label>
+                    <select id="player-count" class="theme-select">
+                        <option value="">選択してください</option>
+                        <option value="3">3人</option>
+                        <option value="4">4人</option>
+                        <option value="5">5人</option>
+                        <option value="6">6人</option>
+                        <option value="7">7人</option>
+                        <option value="8">8人</option>
+                        <option value="9">9人</option>
+　　　　　　　　　　　　　<option value="10">10人</option>
+　　　　　　　　　　　　　<option value="11">11人</option>
+　　　　　　　　　　　　　<option value="12">12人</option>
+　　　　　　　　　　　　　<option value="13">13人</option>
+　　　　　　　　　　　　　<option value="14">14人</option>
+　　　　　　　　　　　　　<option value="15">15人</option>
+                    </select>
+                </div>
+
+                <div class="input-section">
+                    <label for="rounds-per-theme">1つのお題を何回回しますか？</label>
+                    <select id="rounds-per-theme" class="theme-select">
+                        <option value="1">1回（人数分）</option>
+                        <option value="2">2回（人数×2）</option>
+                        <option value="3">3回（人数×3）</option>
+                    </select>
+                </div>
+
+                <!-- お題選択は不要（ランダム表示のみ） -->
+                <button id="start-intro-btn" class="btn btn-primary">自己紹介タイムを始める</button>
+            </div>
+        </div>
+
+        <!-- ルール説明画面 -->
+        <div id="rules-screen" class="screen">
+            <div class="screen-content">
+                <h2>ルール説明</h2>
+                <div class="rules-content">
+                    <h3>フェーズ①：準備</h3>
+                    <p>プレイ人数を選択してください</p>
+                    
+                    <h3>フェーズ②：自己紹介タイム（前半）</h3>
+                    <p>お題に沿って全員が順番に自己紹介をします。</p>
+                    <p>例：「佐藤です。好きなおにぎりの具は梅です。」</p>
+                    <p>このタイムは、みんなの名前や情報を共有し、記憶するためのフェーズです。</p>
+                    
+                    <h3>フェーズ③：クイズタイム（後半）</h3>
+                    <p>出題者が自己紹介で出た情報をもとにクイズを出します。</p>
+                    <p>他の参加者は早押しで答えます。正解したら得点を獲得します。</p>
+                    
+                    <h3>フェーズ④：勝敗・振り返り</h3>
+                    <p>最終的に得点の多い人が勝ちです。</p>
+                </div>
+                <button id="back-to-setup-btn" class="btn btn-primary">準備画面に戻る</button>
+            </div>
+        </div>
+
+        <!-- プレイヤー名入力画面 -->
+        <div id="player-input-screen" class="screen">
+            <div class="screen-content">
+                <h2>プレイヤー名を入力</h2>
+                <p id="current-player-indicator" class="current-player">プレイヤー 1 の名前</p>
+                
+                <div class="input-section">
+                    <label for="player-name-input">名前を入力：</label>
+                    <input type="text" id="player-name-input" placeholder="例：佐藤" maxlength="20">
+                </div>
+
+                <button id="submit-player-btn" class="btn btn-primary">登録して次へ</button>
+            </div>
+        </div>
+
+        <!-- フェーズ②：自己紹介タイム -->
+        <div id="intro-screen" class="screen">
+            <div class="screen-content">
+                <h2>フェーズ②：自己紹介タイム（前半）</h2>
+                <p class="timer">残り時間: <span id="intro-timer">15:00</span></p>
+                
+                <div class="player-indicator-large">
+                    <h3 id="current-intro-player"></h3>
+                </div>
+
+                <div class="theme-card">
+                    <h3 id="current-theme">お題:</h3>
+                    <p id="theme-display"></p>
+                </div>
+
+                <div class="intro-display-area">
+                    <div class="intro-card">
+                        <p id="display-intro-text">ここに自己紹介が表示されます</p>
+                    </div>
+                </div>
+
+                <div class="intro-list">
+                    <h4>今まで出た自己紹介：</h4>
+                    <div id="intro-display"></div>
+                </div>
+
+                <div class="button-group">
+                    <button id="next-intro-btn" class="btn btn-primary" style="display:none;">次の人へ</button>
+                    <button id="draw-next-card-btn" class="btn btn-outline" style="display:none;">次のお題へ</button>
+                    <button id="finish-intro-btn" class="btn btn-primary" style="display:none;">クイズタイムへ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- フェーズ③：クイズタイム -->
+        <div id="quiz-prepare-screen" class="screen">
+            <div class="screen-content">
+                <h2>フェーズ③：クイズタイム（後半）</h2>
+                <p>自己紹介で出た情報をもとにクイズを出します。</p>
+                <p>出題者が質問を読み上げ、他の人が早押しで答えます。</p>
+
+                <div class="player-scores-section">
+                    <h3>現在のスコア</h3>
+                    <div id="player-scores"></div>
+                </div>
+
+                <button id="start-quiz-btn" class="btn btn-primary">クイズスタート</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="screen-content">
+                <h2>フェーズ③：クイズタイム（後半）</h2>
+                
+                <div class="quiz-info">
+                    <p>クイズ: <span id="quiz-number">1</span> / <span id="total-quiz">0</span></p>
+                    <p>出題者: <span id="presenter-name">-</span></p>
+                </div>
+                
+                <div class="quiz-card">
+                    <div id="question-placeholder" class="question-placeholder">
+                        <p>出題者の準備ができたら「出題する」ボタンを押してください</p>
+                    </div>
+                    <div id="question-display" style="display:none;">
+                        <div id="countdown" class="countdown" style="display:none;"></div>
+                        <div id="quiz-question" class="quiz-question">
+                            <div id="question-line1" class="question-line1"></div>
+                            <div id="question-line2" class="question-line2"></div>
+                        </div>
+                        <p class="quiz-hint">出題者がこの質問を読み上げてください</p>
+                    </div>
+                </div>
+
+                <div class="quiz-buttons">
+                    <button id="present-question-btn" class="btn btn-primary">出題する</button>
+                    <button id="to-answer-btn" class="btn btn-secondary" style="display:none;">回答へ</button>
+                </div>
+
+                <div id="quiz-feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- 回答選択画面 -->
+        <div id="answer-screen" class="screen">
+            <div class="screen-content">
+                <h2>回答を選択</h2>
+                <div class="quiz-info">
+                    <p>出題者: <span id="answer-presenter-name">-</span></p>
+                </div>
+                <div class="quiz-card">
+                    <div class="quiz-question">
+                        <div id="answer-question-line1" class="question-line1"></div>
+                        <div id="answer-question-line2" class="question-line2"></div>
+                    </div>
+                </div>
+                <p class="answer-label">正解者を選択してください：</p>
+                <div id="player-answer-buttons" class="player-answer-buttons"></div>
+                <button id="no-answer-btn" class="btn btn-outline">誰も正解しなかった</button>
+                <div class="button-group">
+                    <button id="next-quiz-btn" class="btn btn-primary" style="display:none;">次のクイズへ</button>
+                    <button id="show-result-btn" class="btn btn-secondary" style="display:none;">結果発表</button>
+                </div>
+                <div id="answer-feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- フェーズ④：勝敗・振り返り -->
+        <div id="result-screen" class="screen">
+            <div class="screen-content">
+                <h2>フェーズ④：ゲーム終了</h2>
+                <div class="final-score">
+                    <p>最終スコア: <span id="final-score">0</span>点</p>
+                    <p id="result-message"></p>
+                </div>
+
+                <button id="restart-btn" class="btn btn-primary">もう一度プレイ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 依存関係
+node_modules/
+
+# ビルド出力
+.next/
+out/
+dist/
+build/
+
+# 環境変数
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+*.swo
